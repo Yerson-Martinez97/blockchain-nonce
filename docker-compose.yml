@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  ganache:
+    container_name: ganache-local  # <--- Agrega esto
+    image: trufflesuite/ganache:latest
+    ports:
+      - "8545:8545"
+    command: >
+      --host 0.0.0.0
+      --port 8545
+      --chain.chainId 1337
+      --wallet.totalAccounts 10
+      --wallet.defaultBalance 100
+      --miner.blockTime 2
